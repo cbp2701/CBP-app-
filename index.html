@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#18264a">
+<title>CBP App</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f5fa;color:#18213a}
+header{background:#18264a;color:white;padding:24px 18px;border-radius:0 0 25px 25px}
+header h1{margin:0;font-size:30px}
+header p{margin:7px 0 0;color:#dce5ff}
+main{padding:17px;max-width:650px;margin:auto}
+.welcome{background:white;padding:20px;border-radius:18px;margin-bottom:15px;box-shadow:0 3px 12px #0001}
+h2{font-size:20px;margin:5px 0 15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:white;border:0;border-radius:16px;padding:19px 12px;text-align:left;box-shadow:0 3px 12px #0001;color:#18213a;font-size:16px;min-height:95px}
+.tile span{display:block;font-size:27px;margin-bottom:9px}
+.panel{background:white;padding:18px;border-radius:17px;margin:14px 0;box-shadow:0 3px 12px #0001}
+input,textarea,button{font:inherit}
+input,textarea{width:100%;padding:13px;border:1px solid #ccd3e1;border-radius:10px;margin:7px 0}
+textarea{min-height:90px}
+button.action{background:#263e78;color:white;border:0;border-radius:10px;padding:12px 16px;margin:5px 3px 5px 0}
+button.light{background:#e8edfa;color:#18264a;border:0;border-radius:10px;padding:12px;margin:5px 3px}
+.item{padding:12px;border-bottom:1px solid #eee;overflow-wrap:anywhere}
+nav{display:flex;gap:7px;overflow:auto;margin:15px 0}
+nav button{white-space:nowrap;border:0;border-radius:20px;padding:10px 13px;background:#e5eafa;color:#18264a}
+.small{color:#68728a;font-size:13px}
+.hidden{display:none}
+footer{text-align:center;padding:25px;color:#68728a}
+</style>
+</head>
+<body>
+<header>
+<h1>CBP App</h1>
+<p>तुमचं डिजिटल साथीदार | Creator: CBP2701</p>
+</header>
+<main>
+<div class="welcome">
+<h2>नमस्कार! 🙏</h2>
+<p>तुमच्या रोजच्या कामांसाठी CBP App मध्ये स्वागत आहे.</p>
+<strong>राधे राधे ❤️</strong>
+</div>
+
+<nav>
+<button onclick="show('home')">मुख्यपृष्ठ</button>
+<button onclick="show('notes')">Notes</button>
+<button onclick="show('money')">हिशोब</button>
+<button onclick="show('jap')">नामजप</button>
+<button onclick="show('remind')">Reminder</button>
+</nav>
+
+<section id="home">
+<h2>तुमच्या सुविधा</h2>
+<div class="grid">
+<button class="tile" onclick="show('notes')"><span>📝</span>माझ्या Notes</button>
+<button class="tile" onclick="show('money')"><span>💰</span>जमा-खर्च</button>
+<button class="tile" onclick="show('jap')"><span>🙏</span>राधे राधे नामजप</button>
+<button class="tile" onclick="show('remind')"><span>⏰</span>Reminders</button>
+<button class="tile" onclick="show('voice')"><span>🎙️</span>आवाजाने बोला</button>
+<button class="tile" onclick="show('lock')"><span>🔐</span>PIN Lock</button>
+</div>
+<div class="panel">
+<h2>आजचा विचार</h2>
+<p>राधे राधे नामात मन रमू दे. 🙏</p>
+</div>
+</section>
+
+<section id="notes" class="hidden">
+<div class="panel">
+<h2>📝 माझ्या Notes</h2>
+<input id="ntitle" placeholder="Note चे नाव">
+<textarea id="ntext" placeholder="इथे लिहा..."></textarea>
+<button class="action" onclick="saveNote()">Note जतन करा</button>
+<div id="notesList"></div>
+</div>
+</section>
+
+<section id="money" class="hidden">
+<div class="panel">
+<h2>💰 जमा-खर्च हिशोब</h2>
+<input id="mname" placeholder="तपशील (उदा. किराणा)">
+<input id="mamount" type="number" placeholder="रक्कम ₹">
+<select id="mtype" style="padding:12px;border-radius:9px;width:100%">
+<option value="जमा">जमा</option><option value="खर्च">खर्च</option>
+</select>
+<button class="action" onclick="saveMoney()">हिशोब जतन करा</button>
+<h3 id="balance">एकूण शिल्लक: ₹0</h3>
+<div id="moneyList"></div>
+</div>
+</section>
+
+<section id="jap" class="hidden">
+<div class="panel">
+<h2>🙏 राधे राधे नामजप</h2>
+<h1 id="count" style="font-size:48px;text-align:center">0</h1>
+<p style="text-align:center">राधे राधे ❤️</p>
+<button class="action" onclick="addJap()" style="width:100%;padding:18px">🙏 राधे राधे +1</button>
+<button class="light" onclick="resetJap()">आजचा आकडा Reset</button>
+</div>
+</section>
+
+<section id="remind" class="hidden">
+<div class="panel">
+<h2>⏰ Reminder</h2>
+<input id="rtext" placeholder="कशाची आठवण ठेवायची?">
+<input id="rdate" type="datetime-local">
+<button class="action" onclick="saveReminder()">Reminder जतन करा</button>
+<div id="reminderList"></div>
+</div>
+</section>
+
+<section id="voice" class="hidden">
+<div class="panel">
+<h2>🎙️ आवाजाने बोला</h2>
+<p>खालील बटण दाबून बोला. तुमचे शब्द खाली दिसतील.</p>
+<button class="action" onclick="listen()">🎙️ बोलायला सुरुवात करा</button>
+<textarea id="spoken" placeholder="तुमचे बोललेले शब्द..."></textarea>
+<p class="small">आवाजाची सुविधा ब्राउझर आणि भाषेच्या समर्थनावर अवलंबून आहे.</p>
+</div>
+</section>
+
+<section id="lock" class="hidden">
+<div class="panel">
+<h2>🔐 PIN Lock</h2>
+<p>तुमचा 4 अंकी PIN तयार करा.</p>
+<input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="4 अंकी PIN">
+<button class="action" onclick="savePin()">PIN जतन करा</button>
+<p id="pinmsg" class="small"></p>
+<p class="small">ही प्राथमिक PIN सुविधा आहे. Fingerprint सुरक्षा अजून जोडलेली नाही.</p>
+</div>
+</section>
+<footer>CBP App • Creator: CBP2701<br>राधे राधे 🙏</footer>
+</main>
+
+<script>
+const get=(k,d=[])=>JSON.parse(localStorage.getItem(k)||JSON.stringify(d));
+const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+function show(id){
+document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+}
+function saveNote(){
+let a=get('cbpnotes');let t=document.getElementById('ntitle').value;
+let v=document.getElementById('ntext').value;
+if(!t&&!v)return alert('Note लिहा');
+a.unshift({t,v});put('cbpnotes',a);
+document.getElementById('ntitle').value='';
+document.getElementById('ntext').value='';renderNotes();
+}
+function renderNotes(){
+document.getElementById('notesList').innerHTML=get('cbpnotes').map(x=>`<div class="item"><b>${esc(x.t)}</b><p>${esc(x.v)}</p></div>`).join('');
+}
+function saveMoney(){
+let name=document.getElementById('mname').value;
+let amount=Number(document.getElementById('mamount').value);
+if(!name||amount<=0)return alert('तपशील आणि योग्य रक्कम भरा');
+let a=get('cbpmoney');a.unshift({name,amount,type:document.getElementById('mtype').value});
+put('cbpmoney',a);document.getElementById('mname').value='';document.getElementById('mamount').value='';renderMoney();
+}
+function renderMoney(){
+let a=get('cbpmoney'),bal=0;
+a.forEach(x=>bal+=x.type==='जमा'?x.amount:-x.amount);
+document.getElementById('balance').textContent='एकूण शिल्लक: ₹'+bal;
+document.getElementById('moneyList').innerHTML=a.map(x=>`<div class="item">${esc(x.name)} — ${x.type} ₹${x.amount}</div>`).join('');
+}
+function addJap(){let n=Number(localStorage.getItem('cbpjap')||0)+1;localStorage.setItem('cbpjap',n);renderJap()}
+function renderJap(){document.getElementById('count').textContent=localStorage.getItem('cbpjap')||0}
+function resetJap(){if(confirm('नामजपाचा आकडा Reset करायचा?')){localStorage.setItem('cbpjap',0);renderJap()}}
+function saveReminder(){
+let t=document.getElementById('rtext').value,d=document.getElementById('rdate').value;
+if(!t||!d)return alert('माहिती आणि वेळ भरा');
+let a=get('cbpreminders');a.unshift({t,d});put('cbpreminders',a);renderReminders();
+}
+function renderReminders(){document.getElementById('reminderList').innerHTML=get('cbpreminders').map(x=>`<div class="item">${esc(x.t)}<br><span class="small">${esc(x.d)}</span></div>`).join('')}
+function listen(){
+let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR)return alert('या ब्राउझरमध्ये आवाजाची सुविधा उपलब्ध नाही.');
+let r=new SR();r.lang='mr-IN';r.onresult=e=>document.getElementById('spoken').value=e.results[0][0].transcript;r.start();
+}
+function savePin(){
+let p=document.getElementById('pin').value;
+if(!/^\d{4}$/.test(p))return alert('4 अंकी PIN टाका');
+localStorage.setItem('cbppin',p);document.getElementById('pinmsg').textContent='PIN जतन झाला.';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+renderNotes();renderMoney();renderJap();renderReminders();
+</script>
+</body>
+</html>
